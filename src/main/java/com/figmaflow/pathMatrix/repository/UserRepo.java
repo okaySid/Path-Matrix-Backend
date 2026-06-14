@@ -10,7 +10,4 @@ public interface UserRepo extends JpaRepository<Users, Integer> {
     Users findByUsername(String username);
     Boolean existsByUsername(String username);
 
-
-
-
 }

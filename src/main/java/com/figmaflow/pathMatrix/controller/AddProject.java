@@ -23,7 +23,7 @@ public class AddProject {
         try{
             return addProjectToDB.addUrl(urlList);
         } catch (Exception e) {
-//            return ResponseEntity.notFound().build();
+//
             throw new FigmaProcessingException("failed to add project");
         }
 

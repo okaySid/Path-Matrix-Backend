@@ -28,17 +28,7 @@ import java.util.List;
 @EnableMethodSecurity
 public class SecurityConfig {
 
-//    @Bean
-//    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
-//
-//        http.csrf(Customizer -> Customizer.disable())
-//                .authorizeHttpRequests(request -> request.anyRequest().authenticated())
-//                .formLogin(Customizer.withDefaults())
-//                .httpBasic(Customizer.withDefaults())
-//                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
-//
-//        return http.build();
-//    }
+
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -76,31 +66,14 @@ public class SecurityConfig {
         }};
     }
 
-//    UserDetails user1 = User
-//            .withUsername("sid")
-//            .password("{noop}s123")
-//            .roles("USER","ADMIN")
-//            .build();
-//
-//    @Bean
-//    public UserDetailsService userDetailsService(){
-//        return new InMemoryUserDetailsManager(user1);
-//    }
-
-//    @Autowired
-//    MyUserDetailService myUserDetailService;
 
     @Autowired
-//    private UserDetailsService userDetailsService;
     private MyUserDetailService userDetailsService;
 
     @Bean
     public AuthenticationProvider authenticationProvider(){
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
         provider.setPasswordEncoder(new BCryptPasswordEncoder(12));
-//        provider.setPasswordEncoder(NoOpPasswordEncoder.getInstance());
-
-//        provider.setUserDetailsService(userDetailsService);
         return provider;
     }
 }

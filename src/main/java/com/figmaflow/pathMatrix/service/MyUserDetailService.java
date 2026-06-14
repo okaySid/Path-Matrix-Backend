@@ -20,14 +20,7 @@ public class MyUserDetailService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
 
-//        System.out.println("========================================");
         Users users = repo.findByUsername(username);
-//        System.out.println(user);
-//        System.out.println("========================================");
-//        if(user == null){
-//            System.out.println("user not found");
-//            throw new UsernameNotFoundException("user not found");
-//        }
 
         return new UserPrincipal(users);
     }

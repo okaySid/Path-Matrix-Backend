@@ -34,7 +34,7 @@ public class AddAdminService {
         }
 
         if(userRepo.existsByUsername(admin.getUsername())){
-//            return "username already exists , use a unique one ";
+
 
             return ResponseEntity.status(409).body(
                     new ApiResponse("username already exists , use a unique one ", null, false)
@@ -46,7 +46,7 @@ public class AddAdminService {
         admin.setRole(Role.ADMIN);
         userRepo.save(admin);
 
-//        return "admin created successfully";
+
         logger.info("admin created with username {}", admin.getUsername());
         return ResponseEntity.ok(
                 new ApiResponse("Admin created successfully", null, true)

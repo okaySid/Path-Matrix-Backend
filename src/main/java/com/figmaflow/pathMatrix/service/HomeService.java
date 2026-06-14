@@ -18,7 +18,7 @@ public class HomeService {
 
 
     public Object jsonData(String url, Integer version) throws Exception{
-        System.out.println("service");
+
         String nodeId = jsonData.extractNodeId(url);
 
         return pathService.generatePaths(versionRepo.getJsonData(nodeId, version));

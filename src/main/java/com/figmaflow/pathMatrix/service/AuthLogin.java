@@ -32,7 +32,7 @@ public class AuthLogin {
                     new ApiResponse(true, "Login successfully")
             );
         }
-//        return "username does not exist";
+
         return ResponseEntity.status(404).body(new ApiResponse(false, "User not found"));
     }
 }

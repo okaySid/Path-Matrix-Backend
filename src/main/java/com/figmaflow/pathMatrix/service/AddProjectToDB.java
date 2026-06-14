@@ -88,8 +88,6 @@ public class AddProjectToDB {
                 jsonData = (String) figmaJson.urlToJson( (String) map.get("url"), (String)map.get("token") );
             }
 
-//            jsonData = (String) figmaJson.urlToJson( (String) map.get("url"), (String)map.get("token") );
-//            jsonData = "adding url";
         }
 
         v1.setJsonData(jsonData);

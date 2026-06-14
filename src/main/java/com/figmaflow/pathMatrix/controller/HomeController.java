@@ -23,7 +23,6 @@ public class HomeController {
 
     @GetMapping("/paths")
     public ResponseEntity<ApiResponse> jsonDataUrl(@RequestParam String url, @RequestParam Integer version)  {
-        System.out.println("controller");
 
         try {
             Object data = homeService.jsonData(url, version);
@@ -31,7 +30,7 @@ public class HomeController {
                     new ApiResponse("Path matrix", data, true)
             );
         } catch (Exception e) {
-//            return "this version does not exist\n" + e;
+
             throw new FigmaProcessingException("Failed to load data from Figjam try after sometime");
         }
     }

@@ -15,9 +15,6 @@ import java.util.SimpleTimeZone;
 @Repository
 public interface FigmaRepo extends JpaRepository<FigmaMain, String> {
 
-//    @Query("SELECT f.token FROM FigmaMain f WHERE f.url = :url")
-//    String getTokenFromUrl(@Param("url") String url);
-
     List<FigmaMain> findByCreatedByUsername(String username);
 
     boolean existsByName(String name);

@@ -57,15 +57,11 @@ public class SyncService {
             Constant.savedJsonData = (String) figmaJson.urlToJson(url, token);
         }
 
-//        Constant.savedJsonData = (String) figmaJson.urlToJson(url, token);
-//        Constant.savedJsonData = "sync";
-
         String newJsonData = Constant.savedJsonData;
         Integer version = ((Integer) body.get("version") ) + 1;
         String name = (String) body.get("name");
 
         if(!currentData.equals(newJsonData)){
-            System.out.println("in link");
 
             Map<String, Object> data = new HashMap<>();
             data.put("name",name);
@@ -75,10 +71,9 @@ public class SyncService {
             logger.info("{} synced to new version {}", name, version);
             return addProjectToDB.addUrl(data);
 
-//            return addNewVersion.newVersion(data);
         }
         else {
-//            return "data up to date !!!!";
+
             return ResponseEntity.ok(
                     new ApiResponse("data up to date !!!!", null, true)
             );

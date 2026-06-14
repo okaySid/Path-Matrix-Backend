@@ -75,7 +75,6 @@ public interface VersionRepo extends JpaRepository<Version, String> {
             @Param("versionNumber") Integer versionNumber
     );
 
-//    boolean existsByNode_NodeId(String nodeId);
 
     // Finds a specific version by its parent node and version number
     Optional<Version> findByNodeAndVersionNumber(FigmaMain node, Integer versionNumber);

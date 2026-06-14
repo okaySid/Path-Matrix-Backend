@@ -42,12 +42,6 @@ public class PasswordService {
 
         Users users = authService.getLoggedUser();
 
-        System.out.println(currentPassword);
-        System.out.println(newPassword);
-        System.out.println(authService.getLoggedUser().getPassword());
-        System.out.println(encoder.matches(currentPassword, authService.getLoggedUser().getPassword()));
-
-
         if(encoder.matches(currentPassword, users.getPassword())){
             users.setPassword(encoder.encode(newPassword));
             userRepo.save(users);

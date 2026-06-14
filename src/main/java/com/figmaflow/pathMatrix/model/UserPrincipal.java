@@ -23,13 +23,11 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public @Nullable String getPassword() {
-//        System.out.println(user.getPassword()+"\n");
         return users.getPassword();
     }
 
     @Override
     public String getUsername() {
-//        System.out.println(user.getUsername()+"\n");
         return users.getUsername();
     }
 

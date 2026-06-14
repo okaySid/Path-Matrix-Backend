@@ -29,21 +29,15 @@ public class UserProjectList {
         Users users = authService.getLoggedUser();
 
         if(users.getRole().equals(Role.ADMIN)){
-//            return listService.listProject();
             List<Object[]> rows = versionRepo.getAllList();
 
-//        return sqlToObject.convert(rows);
             return ResponseEntity.ok(
                     new ApiResponse("Projects accessed by ADMIN", sqlToObject.convert(rows), true)
             );
-//            return ResponseEntity.ok(
-//                    new ApiResponse("Projects accessed by ADMIN", listService.listProject() , true)
-//            );
 
         }
 
         List<Object[]> rows =  versionRepo.findByCreatedByUsername(users.getUsername());
-//        return sqlToObject.convert(rows);
         return ResponseEntity.ok(
                 new ApiResponse("Projects accessed by USER", sqlToObject.convert(rows) , true)
         );

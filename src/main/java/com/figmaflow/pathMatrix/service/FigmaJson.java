@@ -27,8 +27,6 @@ public class FigmaJson {
 
 
     public Object urlToJson(String url, String figmaAuth) throws Exception {
-        System.out.println("service2");
-
 
         String[] parts = url.split("/");
         String filekey = parts[4];
@@ -36,9 +34,6 @@ public class FigmaJson {
 
         String jsonBody ;
 
-        System.out.println(nodeId);
-
-            System.out.println("in link");
             String apiUrl = "https://api.figma.com/v1/files/" + filekey + "/nodes?ids=" + nodeId;
             HttpHeaders headers = new HttpHeaders();
             headers.set("X-Figma-Token", figmaAuth);

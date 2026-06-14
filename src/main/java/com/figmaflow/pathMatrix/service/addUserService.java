@@ -23,26 +23,25 @@ public class addUserService {
     public ResponseEntity<ApiResponse> addUser(Users body){
 
         if(userRepo.existsByUsername(body.getUsername())){
-//            return "User Already exists, use a unique username !";
+
             return ResponseEntity.status(409).body(
                     new ApiResponse("User Already exists, use a unique username !", null, false)
             );
         }
 
         body.setRole(Role.USER);
-//        User temp = repo.save(body);
+
         body.setPassword(encoder.encode(body.getPassword()));
 
         userRepo.save(body);
 
         if(body.getId() == null){
-//            return "error while saving user";
+
             return ResponseEntity.status(409).body(
                     new ApiResponse("Error while saving user", null, false)
             );
         }
 
-//        return "user saved successfully";
         logger.info("created new user : {}", body.getUsername());
         return ResponseEntity.ok(
                 new ApiResponse("User saved successfully", null, true)
